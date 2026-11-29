@@ -1,0 +1,6 @@
+node_modules/
+demo-keys.secret.json
+dist/
+.env
+chipnet-keys.secret.json
+chipnet-task-state.json

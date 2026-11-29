@@ -1,0 +1,529 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { useWizardConnect, WizardConnectQRDialog } from "@wizardconnect/react";
+import { publicKeyToP2pkhCashAddress } from "@bitauth/libauth";
+import { ElectrumNetworkProvider } from "cashscript";
+import { buildCovenant } from "./covenant.js";
+import { fundCovenant } from "./fundCovenant.js";
+import { scoreSubmission, GOLD_STANDARD } from "./oracle.js";
+
+const C = {
+  bg: "#050505",
+  panel: "#0D0D0E",
+  panel2: "#131314",
+  silver: "#E7E7EC",
+  muted2: "#7A7A82",
+  white: "#F5F5F7",
+  muted: "#8E8E96",
+  green: "#00C38A",
+  border: "rgba(255,255,255,.08)"
+};
+
+const css = `
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:${C.bg};color:${C.white};font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.lp{min-height:100vh;background:${C.bg};color:${C.white};position:relative}
+.lp::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.nav{height:80px;border-bottom:1px solid ${C.border};display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:rgba(5,5,5,.85);backdrop-filter:blur(18px);z-index:10}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.3px}
+.brandmark{color:${C.white};font-size:18px;display:grid;place-items:center}
+.brand span:last-child{color:${C.white}}
+.navlinks{display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.03);border:1px solid ${C.border};border-radius:999px;padding:5px}
+.navlinks button{background:none;border:0;color:${C.muted2};font-size:13px;letter-spacing:.1px;padding:9px 16px;border-radius:999px;display:flex;align-items:center;gap:7px}
+.navlinks button:hover{color:${C.white}}
+.navlinks button.active{color:${C.bg};background:${C.silver}}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:600;font-size:13.5px;background:linear-gradient(135deg,#fff,#E7DAB8);color:#14110A;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(231,201,160,.22)}
+.btn.secondary{background:transparent;border:1px solid ${C.border};color:${C.white}}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.container{max-width:1180px;margin:auto;padding:80px 28px;position:relative;z-index:1}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;padding-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:2.5px;color:${C.muted2};font-weight:600;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+.dot{height:6px;width:6px;border-radius:50%;background:${C.green};display:inline-block;box-shadow:0 0 8px ${C.green}}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(46px,7vw,92px);line-height:1.02;letter-spacing:-2px;margin:10px 0}
+.gradient{background:linear-gradient(100deg,#fff 10%,#E7D6A6 55%,#B99A5E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.sub{color:${C.muted};line-height:1.8;font-size:15.5px;max-width:520px;font-weight:400;margin-left:auto;margin-right:auto}
+.actions{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.visual{width:100%;min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;margin-top:30px}
+.visual.inline{min-height:260px;margin-top:0}
+.moonwrap{position:relative;width:320px;height:320px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.moonwrap.sm{width:200px;height:200px}
+.crescent{position:absolute;width:88%;height:88%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fafaf8,#d4d4d8 32%,#7a7a82 58%,#2a2a2e 80%,#0a0a0b 96%);box-shadow:inset -22px -14px 40px rgba(0,0,0,.6),0 0 90px rgba(255,255,255,.07)}
+.crescent::after{content:"";position:absolute;inset:0;border-radius:50%;background:${C.bg};transform:translate(30%,-16%) scale(1.06)}
+.bmark{position:absolute;color:${C.white};z-index:2;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.floatcard{position:absolute;background:${C.panel2};border:1px solid ${C.border};padding:13px 16px;border-radius:12px;font-size:12px;box-shadow:0 12px 35px #0008;color:${C.muted}}
+.fc1{top:10px;left:0}.fc2{bottom:10px;right:0}
+.sectiontitle{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;letter-spacing:-1px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:30px}
+.card{background:${C.panel};border:1px solid ${C.border};border-radius:16px;padding:26px;position:relative}
+.card h3{font-size:17px;margin:14px 0 8px;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.card p{font-size:13px;line-height:1.7;color:${C.muted};margin:0 0 16px}
+.card .stepnumtag{font-size:11px;color:${C.muted2};letter-spacing:1px}
+.card .cardicon{position:absolute;top:22px;right:22px;width:34px;height:34px;border-radius:999px;border:1px solid ${C.border};display:grid;place-items:center;color:${C.silver};font-size:15px}
+.steplink{font-size:11.5px;color:${C.muted2};letter-spacing:.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.explorelink{display:block;text-align:center;margin:46px 0 0;font-size:12px;letter-spacing:2px;color:${C.muted2};text-transform:uppercase;text-decoration:none}
+.explorelink:hover{color:${C.white}}
+.ctapanel{margin-top:90px;background:linear-gradient(160deg,${C.panel},${C.bg});border:1px solid ${C.border};border-radius:28px;padding:70px 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.ctapanel h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,42px);letter-spacing:-1px;line-height:1.1;margin:14px 0 18px}
+.iconbox{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.05);color:${C.silver};display:grid;place-items:center;font-size:19px;border:1px solid ${C.border}}
+.magentaIcon{background:rgba(255,255,255,.05);color:${C.silver}}
+.footer{border-top:1px solid ${C.border};padding:27px 6%;display:flex;justify-content:space-between;color:${C.muted2};font-size:12px;position:relative;z-index:1}
+.pagehead{margin-bottom:34px}
+.pagehead h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;letter-spacing:-1px;margin:14px 0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.formgroup{margin:18px 0}
+label{display:block;font-size:12px;color:${C.muted2};margin-bottom:9px;letter-spacing:.2px}
+.field{width:100%;padding:14px;background:#0A0A0B;border:1px solid ${C.border};border-radius:10px;color:${C.white};outline:none}
+.field:focus{border-color:${C.silver}}
+textarea.field{min-height:120px;resize:vertical}
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{width:100%}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid ${C.border};border-radius:30px;padding:7px 12px;font-size:11px;color:${C.muted}}
+.status{color:${C.green}}
+.steps{display:flex;flex-direction:column;gap:20px;margin-top:25px}
+.step{display:flex;gap:15px;align-items:flex-start}
+.stepnum{width:30px;height:30px;border-radius:50%;border:1px solid ${C.border};display:grid;place-items:center;color:${C.muted};flex-shrink:0;font-size:13px}
+.step.done .stepnum{background:${C.silver};color:#0A0A0B;border-color:${C.silver}}
+.step h3{font-size:14px;margin:3px 0 5px;font-weight:600}
+.step p{font-size:12px;color:${C.muted};margin:0;line-height:1.6}
+.hash{font-size:11px;overflow-wrap:anywhere;color:${C.silver};background:#0A0A0B;padding:13px;border-radius:8px;font-family:'SF Mono',Menlo,monospace}
+.empty{text-align:center;padding:45px 15px;color:${C.muted}}
+.emptyIcon{font-size:42px;color:${C.silver};margin-bottom:15px;font-weight:300}
+.upload{border:1px dashed #38383c;border-radius:12px;padding:35px;text-align:center;cursor:pointer}
+.upload:hover{border-color:${C.silver}}
+.notice{padding:14px;border:1px solid ${C.border};background:rgba(255,255,255,.03);border-radius:10px;color:${C.muted};font-size:12px;line-height:1.7;margin:18px 0}
+@media(max-width:760px){
+.nav{padding:0 18px;height:70px}.navlinks{display:none}
+.container{padding:50px 18px}
+.moonwrap{width:220px;height:220px}
+.cards{grid-template-columns:1fr}
+.layout{grid-template-columns:1fr}
+.pagehead h1{font-size:34px}
+.ctapanel{grid-template-columns:1fr;padding:40px 26px;text-align:center}
+.ctapanel .moonwrap{margin:30px auto 0}
+.footer{gap:12px;flex-direction:column}
+}
+`;
+
+function BCHLogo({size=28}) {
+  return <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Bitcoin Cash logo">
+    <circle cx="50" cy="50" r="49" fill="#00C38A"/>
+    <path d="M61 19c12 3 17 10 14 20-1 5-5 8-10 10 9 3 13 10 10 19-4 12-15 16-30 14l-4 12-10-3 4-11-8-3-4 11-10-3 4-12-10-3 4-10 9 3 15-43-9-3 4-10 10 3 4-11 10 3-4 11zm-15 8-6 18 14 4c7 2 11 0 13-5 2-6-1-10-8-12zm-9 27-7 20 16 5c8 2 13 0 15-6 2-7-1-12-9-14z" fill="white"/>
+  </svg>;
+}
+
+function BitcoinMark({size=120}) {
+  // Real Unicode Bitcoin currency symbol (U+20BF) — guaranteed correct shape,
+  // no hand-drawn path to get wrong.
+  return (
+    <div
+      className="bmark"
+      style={{
+        fontSize: size,
+        fontWeight: 800,
+        lineHeight: 1,
+        fontFamily: "'Arial Unicode MS', Inter, Arial, sans-serif",
+        color: "#fff",
+      }}
+    >
+      ₿
+    </div>
+  );
+}
+
+function MoonCoin({ size = "lg" }) {
+  const bmSize = size === "lg" ? 150 : 96;
+  return (
+    <div className={`moonwrap ${size === "sm" ? "sm" : ""}`}>
+      <div className="crescent" />
+      <BitcoinMark size={bmSize} />
+    </div>
+  );
+}
+
+function Brand() {
+  return <div className="brand">
+    <span className="brandmark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg>
+    </span>
+    <span>LabelPay</span>
+  </div>;
+}
+
+function App() {
+  const wc = useWizardConnect({ dappName: "LabelPay" });
+  const [page, setPage] = useState("home");
+  const [description, setDescription] = useState("");
+  const [reward, setReward] = useState("0.042");
+  const [threshold, setThreshold] = useState("90");
+  const [deadline, setDeadline] = useState("24");
+  const [file, setFile] = useState(null);
+  const [task, setTask] = useState(null);
+  const [notice, setNotice] = useState("");
+  const [posting, setPosting] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
+  const [chainStatus, setChainStatus] = useState(null);
+  const [releaseTxid, setReleaseTxid] = useState("");
+
+  const connected = wc.state === "connected";
+
+  const go = p => { setPage(p); setNotice(""); window.scrollTo(0, 0); };
+  const message = t => setNotice(t);
+
+  function connectWallet() {
+    wc.connect();
+  }
+
+  useEffect(() => { setRetryTick(0); }, [wc.manager]);
+
+  const covenantPreview = useMemo(() => {
+    if (!connected || !wc.manager) return null;
+    const requesterPubkey = wc.manager.getPubkey(0, 0n);
+    if (!requesterPubkey) return null;
+    const label = description.trim() || "untitled-task";
+    const deadlineUnix = Math.floor(Date.now() / 1000) + Number(deadline || 24) * 60 * 60;
+    try {
+      return buildCovenant({
+        requesterPubkey,
+        taskLabel: label,
+        threshold: Number(threshold || 90),
+        deadlineUnix,
+      });
+    } catch (err) {
+      console.error("[debug] buildCovenant threw:", err);
+      return null;
+    }
+  }, [connected, wc.manager, description, threshold, deadline, retryTick]);
+
+  useEffect(() => {
+    if (connected && !covenantPreview && retryTick < 5) {
+      const t = setTimeout(() => setRetryTick(n => n + 1), 500);
+      return () => clearTimeout(t);
+    }
+  }, [connected, covenantPreview, retryTick]);
+
+  async function postTask(e) {
+    e.preventDefault();
+    if (!description.trim()) return message("Please enter a task description.");
+    if (Number(reward) <= 0) return message("Enter a valid reward amount.");
+    if (!connected) return message("Connect your wallet first — the covenant address is derived from it.");
+    if (!covenantPreview) return message("Covenant isn't ready yet — give it a second and try again.");
+
+    setPosting(true);
+    try {
+      const amountSats = BigInt(Math.round(Number(reward) * 1e8));
+      const pubkey = wc.manager.getPubkey(0, 0n);
+      const requesterAddress = publicKeyToP2pkhCashAddress({ publicKey: pubkey }).address;
+
+      const result = await fundCovenant({
+        manager: wc.manager,
+        requesterAddress,
+        covenantAddress: covenantPreview.contract.address,
+        amountSats,
+      });
+
+      setTask({
+        description,
+        reward,
+        threshold,
+        deadline,
+        covenantAddress: covenantPreview.contract.address,
+        fundTx: result,
+        status: "Locked on-chain — awaiting worker submission",
+      });
+      message(`BCH locked. Funding response: ${JSON.stringify(result)}`);
+      go("worker");
+    } catch (err) {
+      console.error(err);
+      message(`Lock failed: ${err.message || err}`);
+    } finally {
+      setPosting(false);
+    }
+  }
+
+  async function submitWork(e) {
+    e.preventDefault();
+    if (!file) return message("Please select a submission file.");
+    if (!task) return message("No task loaded to submit against.");
+
+    try {
+      const text = await file.text();
+      const submission = JSON.parse(text);
+      const { score, matches, total } = scoreSubmission(GOLD_STANDARD, submission);
+      setTask(t => ({ ...t, score, status: score >= Number(t.threshold) ? "Scored — passed threshold" : "Scored — below threshold" }));
+      message(
+        score >= Number(task.threshold)
+          ? `Scored ${score}% (${matches}/${total}) — clears the ${task.threshold}% threshold. An oracle attestation + release is the next step (run via the signing script, not this page).`
+          : `Scored ${score}% (${matches}/${total}) — below the ${task.threshold}% threshold. The covenant's release path would reject this on-chain even with a signed attestation.`
+      );
+    } catch (err) {
+      message(`Couldn't read that file as JSON [{id, category}, ...]: ${err.message}`);
+    }
+  }
+
+  async function checkChainStatus() {
+    if (!task?.covenantAddress) return;
+    setChainStatus({ checking: true });
+    try {
+      const provider = new ElectrumNetworkProvider("mainnet");
+      const utxos = await provider.getUtxos(task.covenantAddress);
+      const sats = utxos.reduce((s, u) => s + u.satoshis, 0n);
+      setChainStatus({ sats, checking: false });
+    } catch (err) {
+      setChainStatus({ error: err.message || String(err), checking: false });
+    }
+  }
+
+  const navItems = [
+    ["home","Home"],["post","Post Task"],["worker","My Tasks"],
+    ["verify","Verify"],["payout","Payout"]
+  ];
+
+  const walletLabel = wc.state === "connecting" ? "Connecting…" : connected ? (wc.walletName || "Connected") : "Connect Wallet";
+
+  return <div className="lp">
+    <style>{css}</style>
+
+    {wc.uri && wc.qrUri && (
+      <WizardConnectQRDialog
+        show={wc.state === "connecting"}
+        onClose={() => wc.disconnect()}
+        uri={wc.uri}
+        qrUri={wc.qrUri}
+        title="LabelPay"
+        subtitle="Scan to connect your wallet"
+      />
+    )}
+
+    <header className="nav">
+      <div onClick={()=>go("home")} style={{cursor:"pointer"}}><Brand/></div>
+      <div className="navlinks">
+        {navItems.map(([id,name])=><button key={id}
+          className={page===id?"active":""} onClick={()=>go(id)}>{name}</button>)}
+      </div>
+      <button className="btn" onClick={connectWallet} disabled={wc.state === "connecting"}>
+        {walletLabel} ↗
+      </button>
+    </header>
+
+    {page==="home" && <>
+      <main className="container">
+        <section className="hero">
+          <div className="eyebrow"><span className="dot"/> POWERED BY BITCOIN CASH <BCHLogo size={18}/></div>
+          <h1>Work done.<br/><span className="gradient">Money moves.</span></h1>
+          <p>Post tasks, get verified by AI, and receive payments instantly on <b style={{color:C.white}}>Bitcoin Cash</b>.</p>
+          <div className="actions">
+            <button className="btn" onClick={()=>go("post")}>Start Earning ↗</button>
+            <button className="btn secondary" onClick={()=>go("worker")}><span style={{fontSize:15}}>▦</span> Explore Platform</button>
+          </div>
+          <div className="visual"><MoonCoin size="lg" /></div>
+        </section>
+
+        <section style={{paddingTop:40}}>
+          <div className="eyebrow">THE PROCESS</div>
+          <h2 className="sectiontitle">Three moves. No middleman.</h2>
+          <p className="sub" style={{margin:0}}>Get started in just 3 simple steps. The reward is locked before the work begins.</p>
+          <div className="cards">
+            {[
+              ["01","clip","Post a Task","Create a task and lock your reward in BCH."],
+              ["02","check","Get Verified","Our AI checks the batch against the gold set."],
+              ["03","wallet","Receive Payment","The covenant releases funds instantly on-chain."]
+            ].map(([n,icon,t,d])=><div className="card" key={n}>
+              <div className="stepnumtag">{n}</div>
+              <div className="cardicon">{icon==="clip"?"▤":icon==="check"?"✓":"◧"}</div>
+              <h3>{t}</h3><p>{d}</p>
+              <span className="steplink">Step {n} →</span>
+            </div>)}
+          </div>
+          <a href="#" className="explorelink" onClick={e=>{e.preventDefault();go("worker")}}>Explore the Platform →</a>
+        </section>
+
+        <section className="ctapanel">
+          <div>
+            <div className="eyebrow">ESCROW WITHOUT THE MIDDLEMAN</div>
+            <h2>Your work deserves <span className="gradient">instant settlement.</span></h2>
+            <p className="sub" style={{margin:"0 0 26px"}}>
+              BCH locks in a CashScript covenant the moment a task goes live. The oracle
+              signature releases it when your score clears the threshold.
+            </p>
+            <button className="btn" onClick={()=>go("post")}>Start Earning ↗</button>
+          </div>
+          <div className="visual inline"><MoonCoin size="sm" /></div>
+        </section>
+      </main>
+    </>}
+
+    {page==="post" && <main className="container">
+      <div className="pagehead">
+        <div className="eyebrow">REQUESTER WORKSPACE</div>
+        <h1>Post a <span className="gradient">labeling task.</span></h1>
+        <p className="sub">Define your work requirements and payment conditions.</p>
+      </div>
+      <div className="layout">
+        <form className="card" onSubmit={postTask}>
+          <div className="formgroup">
+            <label>Task description</label>
+            <textarea className="field" value={description} onChange={e=>setDescription(e.target.value)} placeholder="Describe the labeling task, dataset and expected output..."/>
+          </div>
+          <div className="fieldrow">
+            <div className="formgroup">
+              <label>Worker reward (BCH)</label>
+              <input className="field" type="number" min="0.00000001" step="0.00000001" value={reward} onChange={e=>setReward(e.target.value)}/>
+            </div>
+            <div className="formgroup">
+              <label>Score threshold (%)</label>
+              <input className="field" type="number" min="1" max="100" value={threshold} onChange={e=>setThreshold(e.target.value)}/>
+            </div>
+          </div>
+          <div className="formgroup">
+            <label>Deadline</label>
+            <select className="field" value={deadline} onChange={e=>setDeadline(e.target.value)}>
+              <option value="6">6 hours</option>
+              <option value="12">12 hours</option>
+              <option value="24">24 hours</option>
+              <option value="48">48 hours</option>
+              <option value="72">72 hours</option>
+            </select>
+          </div>
+          {!connected && (
+            <div className="notice">Connect your wallet to derive a real covenant address and lock BCH.</div>
+          )}
+          {connected && covenantPreview && (
+            <div className="notice">
+              Live covenant address: <span className="hash" style={{display:"block",marginTop:8}}>{covenantPreview.contract.address}</span>
+            </div>
+          )}
+          <button className="btn full" disabled={!connected || posting}>
+            {posting ? "Locking BCH…" : connected ? "Lock BCH & Post Task →" : "Connect wallet to post →"}
+          </button>
+        </form>
+        <div className="card">
+          <div className="eyebrow">PAYMENT OVERVIEW</div>
+          <h2 style={{fontSize:37,margin:"25px 0 5px"}}>{reward} <span style={{color:C.silver}}>BCH</span></h2>
+          <p className="sub">Worker reward</p>
+          <div style={{borderTop:`1px solid ${C.border}`,marginTop:25,paddingTop:20}}>
+            <p style={{fontSize:13,color:C.muted}}>Required score</p>
+            <h3>{threshold}%</h3>
+            <p style={{fontSize:13,color:C.muted}}>Submission deadline</p>
+            <h3>{deadline} hours</h3>
+          </div>
+          <div className="notice">Reward is converted to satoshis and locked via a real funding transaction, signed by your connected wallet.</div>
+        </div>
+      </div>
+    </main>}
+
+    {page==="worker" && <main className="container">
+      <div className="pagehead">
+        <div className="eyebrow">WORKER WORKSPACE</div>
+        <h1>Task <span className="gradient">submission.</span></h1>
+        <p className="sub">Review the task and submit your completed labeling batch.</p>
+      </div>
+      <div className="layout">
+        <div className="card">
+          <div className="eyebrow">TASK DETAILS</div>
+          {task ? <>
+            <h2 style={{fontSize:22}}>{task.description}</h2>
+            <h2 style={{color:C.silver,fontSize:32}}>{task.reward} BCH</h2>
+            <p className="sub">Required score: {task.threshold}%</p>
+            <p className="sub">Deadline: {task.deadline} hours</p>
+            {task.covenantAddress && <p className="hash">{task.covenantAddress}</p>}
+            <span className="pill">{task.status}</span>
+          </> : <div className="empty"><div className="emptyIcon">◈</div><h3>No task loaded</h3><p>Post a task first to see it here.</p><button className="btn" onClick={()=>go("post")}>Create task</button></div>}
+        </div>
+        <form className="card" onSubmit={submitWork}>
+          <div className="eyebrow">SUBMIT COMPLETED WORK</div>
+          <h2 style={{fontSize:21}}>Upload your batch</h2>
+          <label className="upload">
+            <div style={{fontSize:30,color:C.silver}}>↑</div>
+            <p>{file ? file.name : "Choose a JSON file to upload"}</p>
+            <span style={{fontSize:11,color:C.muted}}>Format: [{"{"}"id","category"{"}"}, ...]</span>
+            <input type="file" accept="application/json" hidden onChange={e=>setFile(e.target.files?.[0]||null)}/>
+          </label>
+          <div className="notice">Scoring runs for real, right here in the browser. Signing the oracle attestation and broadcasting the release happens via the secure signing script — that key never touches this page.</div>
+          <button className="btn full" disabled={!file || !task}>Submit for AI scoring →</button>
+        </form>
+      </div>
+    </main>}
+
+    {page==="verify" && <main className="container">
+      <div className="pagehead">
+        <div className="eyebrow">VERIFICATION WORKSPACE</div>
+        <h1>Verify & <span className="gradient">release.</span></h1>
+        <p className="sub">Track the stages required for conditional BCH payment.</p>
+      </div>
+      <div className="layout">
+        <div className="card">
+          <div className="eyebrow">TASK SUMMARY</div>
+          {task ? <>
+            <h2>{task.description}</h2>
+            <h2 style={{color:C.silver}}>{task.reward} BCH</h2>
+            <p className="sub">Required threshold: {task.threshold}%</p>
+            {typeof task.score === "number" && <p className="sub">Submission scored: {task.score}%</p>}
+          </> : <div className="empty">No task loaded.</div>}
+        </div>
+        <div className="card">
+          <div className="eyebrow">EXECUTION STATUS</div>
+          <div className="steps">
+            <div className={`step ${task ? "done" : ""}`}>
+              <div className="stepnum">1</div>
+              <div><h3>Batch submitted</h3><p>{task ? "Task posted and locked on-chain." : "Worker submission must be received."}</p></div>
+            </div>
+            <div className={`step ${typeof task?.score === "number" ? "done" : ""}`}>
+              <div className="stepnum">2</div>
+              <div><h3>AI scorer attests</h3><p>{typeof task?.score === "number" ? `Scored ${task.score}% (client-side, real).` : "Scoring service evaluates the batch."}</p></div>
+            </div>
+            <div className="step">
+              <div className="stepnum">3</div>
+              <div><h3>Covenant releases BCH</h3><p>Broadcast via the signing script once the oracle attests on-chain.</p></div>
+            </div>
+          </div>
+          {task?.covenantAddress && (
+            <>
+              <button className="btn secondary full" onClick={checkChainStatus}>
+                {chainStatus?.checking ? "Checking…" : "Check live covenant balance"}
+              </button>
+              {chainStatus && !chainStatus.checking && !chainStatus.error && (
+                <div className="notice">Covenant currently holds {chainStatus.sats.toString()} sats.</div>
+              )}
+              {chainStatus?.error && <div className="notice">Check failed: {chainStatus.error}</div>}
+            </>
+          )}
+        </div>
+      </div>
+    </main>}
+
+    {page==="payout" && <main className="container" style={{maxWidth:760}}>
+      <div className="card" style={{textAlign:"center",padding:"55px 28px"}}>
+        <div style={{width:75,height:75,borderRadius:"50%",background:"rgba(255,255,255,.08)",color:C.silver,display:"grid",placeItems:"center",fontSize:38,margin:"0 auto 25px"}}>₿</div>
+        <div className="eyebrow" style={{justifyContent:"center"}}>PAYOUT STATUS</div>
+        <h1 style={{fontSize:42,letterSpacing:-2}}>Payment <span className="gradient">tracking.</span></h1>
+        <p className="sub" style={{margin:"auto"}}>Paste the release transaction ID once it's been broadcast via the signing script.</p>
+        <div style={{textAlign:"left",marginTop:35}}>
+          <label>Transaction ID</label>
+          <input className="field" placeholder="Paste the release txid here" value={releaseTxid} onChange={e=>setReleaseTxid(e.target.value)} />
+          {releaseTxid && (
+            <div className="hash" style={{marginTop:14}}>
+              <a href={`https://explorer.bitcoinunlimited.info/tx/${releaseTxid}`} target="_blank" rel="noreferrer" style={{color:C.silver}}>
+                View on block explorer ↗
+              </a>
+            </div>
+          )}
+        </div>
+        <div className="notice">The release transaction is produced by the oracle signing script, since broadcasting it requires a key this page intentionally never holds.</div>
+        <button className="btn secondary" onClick={()=>go("home")}>Back to dashboard</button>
+      </div>
+    </main>}
+
+    {notice && <div role="status" style={{position:"fixed",bottom:22,left:"50%",transform:"translateX(-50%)",background:C.panel2,border:`1px solid ${C.silver}`,padding:"14px 20px",borderRadius:10,zIndex:30,width:"min(90%,550px)",fontSize:12,boxShadow:"0 10px 35px #0009"}}>{notice}<button onClick={()=>setNotice("")} style={{float:"right",background:"none",border:0,color:C.silver}}>✕</button></div>}
+
+    <footer className="footer">
+      <Brand/>
+      <span>Built on Bitcoin Cash · LabelPay</span>
+      <span>Conditional payments. Verified work.</span>
+    </footer>
+  </div>;
+}
+
+export default App;

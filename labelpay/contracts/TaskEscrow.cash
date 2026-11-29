@@ -1,0 +1,43 @@
+pragma cashscript ^0.14.0;
+
+// LabelPay escrow covenant.
+//
+// A requester locks BCH for a labeling task. An off-chain AI scoring
+// service acts as the oracle: it signs an arbitrary message (taskId +
+// score) with `oraclePK`'s key using checkDataSig, NOT a transaction
+// signature. That signed message is what gates the release path.
+//
+// Two ways to spend this UTXO:
+//   1. release  — worker claims the reward, oracle attests the score passed
+//   2. refund   — requester reclaims funds after the deadline if nothing
+//                 valid was submitted in time
+contract TaskEscrow(
+    pubkey workerPK,
+    pubkey requesterPK,
+    pubkey oraclePK,
+    bytes20 taskId,
+    int threshold,
+    int deadline
+) {
+    // Path 1: worker gets paid.
+    // The oracle doesn't just attest "this task happened" — it signs
+    // `taskId + scoreByte`, binding a specific scoring outcome to the
+    // signature. The contract itself then enforces the threshold on-chain:
+    // it's not enough for the oracle to sign something, the attested score
+    // has to actually clear the bar. A dishonest or buggy oracle can't
+    // release funds for a failing score just by producing *a* signature.
+    function release(sig workerSig, datasig oracleSig, bytes scoreByte) {
+        require(checkSig(workerSig, workerPK));
+        require(int(scoreByte) >= threshold);
+
+        bytes message = taskId + scoreByte;
+        require(checkDataSig(oracleSig, message, oraclePK));
+    }
+
+    // Path 2: requester reclaims funds if the deadline has passed with
+    // no valid oracle-attested release.
+    function refund(sig requesterSig) {
+        require(checkSig(requesterSig, requesterPK));
+        require(tx.time >= deadline);
+    }
+}
