@@ -214,6 +214,36 @@ textarea.field{min-height:120px;resize:vertical}
 .ctapanel .moonwrap{margin:30px auto 0}
 .footer{gap:12px;flex-direction:column}
 }
+
+/* HARD FIX: keep the hero content inside the viewport */
+.home-container{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0 0 34px!important;overflow:hidden!important;
+  box-sizing:border-box!important;position:relative!important;
+}
+.home-container > .hero.hero-grid{
+  display:flex!important;position:relative!important;
+  left:auto!important;right:auto!important;transform:none!important;
+  width:100%!important;max-width:none!important;min-height:74vh!important;
+  margin:0!important;padding:clamp(76px,9vh,118px) clamp(28px,8vw,156px)!important;
+  box-sizing:border-box!important;align-items:center!important;
+  justify-content:flex-start!important;overflow:hidden!important;
+}
+.home-container > .hero.hero-grid .hero-copy{
+  display:block!important;position:relative!important;left:auto!important;
+  width:min(100%,680px)!important;max-width:680px!important;margin:0!important;
+}
+.home-container > .hero.hero-grid:before{
+  inset:0!important;background-size:cover!important;background-position:center center!important;transform:none!important;
+}
+.home-container > .hero.hero-grid:after{inset:0!important}
+@media(max-width:900px){
+ .home-container > .hero.hero-grid{width:100%!important;min-height:680px!important;padding:76px 7vw!important}
+}
+@media(max-width:760px){
+ .home-container > .hero.hero-grid{min-height:650px!important;padding:64px 24px!important}
+}
+
 `;
 
 function BCHLogo({size=28}) {
@@ -619,33 +649,3 @@ function App() {
 }
 
 export default App;
-
-
-/* HARD FIX: remove centering transforms that pushed the hero off-canvas */
-.home-container{
-  display:block!important;width:100%!important;max-width:none!important;
-  margin:0!important;padding:0 0 34px!important;overflow:visible!important;
-  box-sizing:border-box!important;position:static!important;left:auto!important;transform:none!important;
-}
-.home-container > .hero.hero-grid{
-  display:flex!important;position:relative!important;left:auto!important;right:auto!important;
-  transform:none!important;width:100%!important;max-width:none!important;
-  min-height:74vh!important;margin:0!important;padding:clamp(76px,9vh,118px) clamp(28px,8vw,156px)!important;
-  box-sizing:border-box!important;align-items:center!important;justify-content:flex-start!important;
-  overflow:hidden!important;
-}
-.home-container > .hero.hero-grid .hero-copy{
-  display:block!important;position:relative!important;left:auto!important;
-  width:min(100%,680px)!important;max-width:680px!important;margin:0!important;
-}
-.home-container > .hero.hero-grid:before{
-  inset:0!important;background-size:cover!important;background-position:center center!important;
-  transform:none!important;
-}
-.home-container > .hero.hero-grid:after{inset:0!important}
-@media(max-width:900px){
- .home-container > .hero.hero-grid{width:100%!important;min-height:680px!important;padding:76px 7vw!important}
-}
-@media(max-width:760px){
- .home-container > .hero.hero-grid{min-height:650px!important;padding:64px 24px!important}
-}
