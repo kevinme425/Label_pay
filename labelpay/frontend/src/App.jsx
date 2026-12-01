@@ -512,7 +512,7 @@ function App() {
       <div onClick={()=>go("home")} style={{cursor:"pointer"}}><Brand/></div>
       <div className="navlinks">
         {navItems.map(([id,name])=><button key={id} className={page===id?"active":""}
-          onClick={()=>id==="about" ? document.getElementById("labelpay-features")?.scrollIntoView({behavior:"smooth"}) : go(id)}>{name}</button>)}
+          onClick={()=>id==="about" ? document.getElementById("labelpay-footer")?.scrollIntoView({behavior:"smooth"}) : go(id)}>{name}</button>)}
       </div>
       <button className="btn nav-wallet" onClick={connectWallet} disabled={wc.state === "connecting"}>
         <span className="wallet-glyph">▣</span>{walletLabel}
@@ -531,11 +531,6 @@ function App() {
               <button className="btn secondary" onClick={()=>document.getElementById("labelpay-features")?.scrollIntoView({behavior:"smooth"})}>Learn More <span>▷</span></button>
             </div>
           </div>
-        </section>
-        <section className="feature-strip" id="labelpay-features">
-          <article className="feature"><span className="feature-icon">ϟ</span><div><h3>No Platform Custody</h3><p>You stay in control.</p></div></article>
-          <article className="feature"><span className="feature-icon">⬡</span><div><h3>AI-Verified in Minutes</h3><p>Fast and secure.</p></div></article>
-          <article className="feature"><span className="feature-icon">▰</span><div><h3>Mainnet. Low Fees</h3><p>Built on Bitcoin Cash.</p></div></article>
         </section>
       </main>
     </>}
@@ -703,10 +698,8 @@ function App() {
 
     {notice && <div role="status" style={{position:"fixed",bottom:22,left:"50%",transform:"translateX(-50%)",background:C.panel2,border:`1px solid ${C.silver}`,padding:"14px 20px",borderRadius:10,zIndex:30,width:"min(90%,550px)",fontSize:12,boxShadow:"0 10px 35px #0009"}}>{notice}<button onClick={()=>setNotice("")} style={{float:"right",background:"none",border:0,color:C.silver}}>✕</button></div>}
 
-    <footer className="footer">
+    <footer className="footer" id="labelpay-footer">
       <Brand/>
-      <span>Built on Bitcoin Cash · LabelPay</span>
-      <span>Conditional payments. Verified work.</span>
     </footer>
   </div>;
 }
