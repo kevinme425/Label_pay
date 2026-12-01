@@ -244,6 +244,39 @@ textarea.field{min-height:120px;resize:vertical}
  .home-container > .hero.hero-grid{min-height:650px!important;padding:64px 24px!important}
 }
 
+
+/* Match supplied LabelPay reference: black editorial hero and monochrome BCH wallpaper */
+body{background:#030303;color:#f7f7f7}.lp{background:#030303}
+.nav{height:94px;padding:0 4.1%;display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid rgba(255,255,255,.11);background:rgba(0,0,0,.94);backdrop-filter:blur(14px)}
+.brand{gap:14px;font-size:27px;font-weight:600;letter-spacing:-1.1px}.brandmark{width:48px;height:48px}
+.navlinks{gap:38px;padding:0;border:0;border-radius:0;background:transparent}
+.navlinks button{padding:35px 0 29px;border-radius:0;background:none!important;color:#bcbcc1;font-size:16px;font-weight:500}
+.navlinks button:hover,.navlinks button.active{color:#fff}.navlinks button.active{border-bottom:2px solid #fff}
+.btn{background:#f7f7f7;color:#090909;border:1px solid #f7f7f7;border-radius:999px;padding:16px 31px;font-size:16px;font-weight:600;box-shadow:none;transition:background .2s,transform .2s}
+.btn:hover{background:#dedede;box-shadow:none;transform:translateY(-1px)}
+.btn.secondary{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.8);color:#fff}
+.btn.secondary:hover{background:rgba(255,255,255,.1)}
+.nav .nav-wallet{justify-self:end;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.9);padding:12px 22px;font-size:15px;gap:10px}
+.wallet-glyph{font-size:17px}
+.container.home-container{width:100%;max-width:none;margin:0;padding:0;overflow:visible}
+.home-container>.hero.hero-grid{position:relative;left:auto;right:auto;transform:none;isolation:isolate;width:100%;max-width:none;min-height:clamp(610px,72vh,760px);margin:0;padding:70px 4.5% 68px;display:flex;align-items:center;justify-content:flex-start;text-align:left;overflow:hidden;box-sizing:border-box}
+.home-container>.hero.hero-grid:before{content:"";position:absolute;inset:0;z-index:-2;background-image:url("https://d2ol7oe51mr4n9.cloudfront.net/user_3LJPUcCOjD94v6FKpSxo6oamdJj/d24761ce-dc15-48d4-93f8-144f10683abd.jpg");background-repeat:no-repeat;background-size:cover;background-position:center 51%;filter:grayscale(1) brightness(.92) contrast(1.12);transform:none}
+.home-container>.hero.hero-grid:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.65) 34%,rgba(0,0,0,.2) 58%,rgba(0,0,0,.03) 100%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 24%,transparent 78%,rgba(0,0,0,.2))}
+.home-container .hero-copy{position:relative;z-index:1;width:min(47%,700px);max-width:700px;margin:0}
+.home-container .hero-eyebrow{display:inline-flex;background:rgba(28,28,30,.9);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:11px 17px;color:#fff;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;gap:9px}
+.home-container .hero-eyebrow svg{width:25px;height:25px}
+.home-container .hero-grid h1{max-width:760px;margin:24px 0 25px;font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(56px,5.55vw,91px);font-weight:700;line-height:.99;letter-spacing:-.065em;text-wrap:balance}
+.home-container .hero-grid p{max-width:590px;margin:0;color:#bdbdc2;font-size:clamp(16px,1.42vw,22px);line-height:1.42;font-weight:400}
+.home-container .hero-grid .actions{justify-content:flex-start;gap:22px;margin-top:42px}
+.home-container .hero-grid .actions .btn{min-width:200px;justify-content:center}.home-container .hero-grid .actions .btn.secondary{min-width:180px}
+.feature-strip{position:relative;z-index:2;width:100%;max-width:none;margin:0;padding:30px 6.7% 34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.13);background:#030303;gap:0}
+.feature{display:flex;align-items:center;gap:25px;padding:0 34px;min-height:90px}.feature+.feature{border-left:1px solid rgba(255,255,255,.35)}.feature:first-child{padding-left:0}.feature:last-child{padding-right:0}
+.feature-icon{flex:0 0 72px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#303034,#09090a 75%);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:32px;font-weight:700}
+.feature h3{font-family:Inter,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.5px;margin:0 0 7px;color:#f5f5f5}.feature p{font-size:16px;color:#aaa;margin:0;line-height:1.4}
+.footer{background:#050505}
+@media(max-width:1050px){.nav{padding:0 3%;grid-template-columns:auto 1fr auto}.navlinks{justify-content:center;gap:18px}.navlinks button{font-size:14px}.home-container .hero-copy{width:min(58%,650px)}.home-container .hero-grid h1{font-size:clamp(50px,6vw,72px)}.feature-strip{padding-left:4%;padding-right:4%}.feature{padding:0 20px;gap:16px}.feature-icon{flex-basis:58px;width:58px;height:58px}.feature h3{font-size:17px}}
+@media(max-width:760px){.nav{height:76px;display:flex;padding:0 18px}.brand{font-size:22px}.brandmark{width:36px;height:36px}.navlinks{display:none}.nav .nav-wallet{font-size:12px;padding:10px 13px}.home-container>.hero.hero-grid{min-height:690px;padding:64px 24px 58px;align-items:flex-end}.home-container>.hero.hero-grid:before{background-size:auto 100%;background-position:57% center}.home-container>.hero.hero-grid:after{background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.75) 48%,rgba(0,0,0,.12) 100%)}.home-container .hero-copy{width:100%;max-width:600px}.home-container .hero-grid h1{font-size:clamp(46px,11.4vw,66px);line-height:1.01;margin:20px 0}.home-container .hero-grid p{font-size:16px;max-width:440px}.home-container .hero-grid .actions{gap:12px;margin-top:28px}.home-container .hero-grid .actions .btn{min-width:0;padding:14px 20px;font-size:14px}.feature-strip{grid-template-columns:1fr;padding:14px 24px}.feature,.feature:first-child,.feature:last-child{padding:18px 0;min-height:0}.feature+.feature{border-left:0;border-top:1px solid rgba(255,255,255,.2)}.feature-icon{flex-basis:54px;width:54px;height:54px;font-size:25px}.feature h3{font-size:16px}.feature p{font-size:14px}}
+
 `;
 
 function BCHLogo({size=28}) {
@@ -284,9 +317,7 @@ function MoonCoin({ size = "lg" }) {
 
 function Brand() {
   return <div className="brand">
-    <span className="brandmark">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg>
-    </span>
+    <span className="brandmark"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 3 34h17l-4-7H14L21 14l9 20h7L20 3Z" fill="white"/></svg></span>
     <span>LabelPay</span>
   </div>;
 }
@@ -415,10 +446,7 @@ function App() {
     }
   }
 
-  const navItems = [
-    ["home","Home"],["post","Post Task"],["worker","My Tasks"],
-    ["verify","Verify"],["payout","Payout"]
-  ];
+  const navItems = [["home","Home"],["post","Post Task"],["worker","For Workers"],["about","About"]];
 
   const walletLabel = wc.state === "connecting" ? "Connecting…" : connected ? (wc.walletName || "Connected") : "Connect Wallet";
 
@@ -439,11 +467,11 @@ function App() {
     <header className="nav">
       <div onClick={()=>go("home")} style={{cursor:"pointer"}}><Brand/></div>
       <div className="navlinks">
-        {navItems.map(([id,name])=><button key={id}
-          className={page===id?"active":""} onClick={()=>go(id)}>{name}</button>)}
+        {navItems.map(([id,name])=><button key={id} className={page===id?"active":""}
+          onClick={()=>id==="about" ? document.getElementById("labelpay-features")?.scrollIntoView({behavior:"smooth"}) : go(id)}>{name}</button>)}
       </div>
-      <button className="btn" onClick={connectWallet} disabled={wc.state === "connecting"}>
-        {walletLabel} ↗
+      <button className="btn nav-wallet" onClick={connectWallet} disabled={wc.state === "connecting"}>
+        <span className="wallet-glyph">▣</span>{walletLabel}
       </button>
     </header>
 
@@ -452,27 +480,18 @@ function App() {
         <section className="hero hero-grid">
           <div className="hero-copy">
             <div className="eyebrow hero-eyebrow"><BCHLogo size={20}/> BUILT ON BITCOIN CASH</div>
-            <h1>Get paid the<br/>moment your<br/>work is verified.</h1>
-            <p>LabelPay connects task creators and workers through verified work and conditional payments on <b style={{color:C.white}}>Bitcoin Cash.</b></p>
+            <h1>Get paid the<br/>moment your<br/>work is verified</h1>
+            <p>LabelPay is a Web3 payment platform that connects task creators and workers using Bitcoin Cash.</p>
             <div className="actions">
-              <button className="btn" onClick={()=>go("post")}>Post a Task ↗</button>
-              <button className="btn secondary" onClick={()=>go("worker")}>Explore Tasks →</button>
+              <button className="btn" onClick={()=>go("worker")}>Start Earning <span>→</span></button>
+              <button className="btn secondary" onClick={()=>document.getElementById("labelpay-features")?.scrollIntoView({behavior:"smooth"})}>Learn More <span>▷</span></button>
             </div>
           </div>
         </section>
-        <section className="feature-strip">
-          <article className="feature">
-            <span className="feature-icon">↗</span>
-            <div><h3>No Platform Custody</h3><p>You stay in control.</p></div>
-          </article>
-          <article className="feature">
-            <span className="feature-icon">◇</span>
-            <div><h3>Verified Work</h3><p>Submissions are checked before release.</p></div>
-          </article>
-          <article className="feature">
-            <span className="feature-icon">₿</span>
-            <div><h3>Bitcoin Cash Payments</h3><p>Conditional settlement on-chain.</p></div>
-          </article>
+        <section className="feature-strip" id="labelpay-features">
+          <article className="feature"><span className="feature-icon">ϟ</span><div><h3>No Platform Custody</h3><p>You stay in control.</p></div></article>
+          <article className="feature"><span className="feature-icon">⬡</span><div><h3>AI-Verified in Minutes</h3><p>Fast and secure.</p></div></article>
+          <article className="feature"><span className="feature-icon">▰</span><div><h3>Mainnet. Low Fees</h3><p>Built on Bitcoin Cash.</p></div></article>
         </section>
       </main>
     </>}
