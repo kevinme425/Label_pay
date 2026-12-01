@@ -10,11 +10,11 @@ const C = {
   bg: "#050505",
   panel: "#0D0D0E",
   panel2: "#131314",
-  silver: "#E7E7EC",
+  silver: "#F4F4F4",
   muted2: "#7A7A82",
   white: "#F5F5F7",
   muted: "#8E8E96",
-  green: "#00C38A",
+  green: "#FFFFFF",
   border: "rgba(255,255,255,.08)"
 };
 
@@ -94,6 +94,22 @@ textarea.field{min-height:120px;resize:vertical}
 .upload{border:1px dashed #38383c;border-radius:12px;padding:35px;text-align:center;cursor:pointer}
 .upload:hover{border-color:${C.silver}}
 .notice{padding:14px;border:1px solid ${C.border};background:rgba(255,255,255,.03);border-radius:10px;color:${C.muted};font-size:12px;line-height:1.7;margin:18px 0}
+/* LabelPay monochrome visual refresh */
+.nav{height:94px;padding:0 4.5%;background:rgba(0,0,0,.9);border-bottom:1px solid #252525}
+.brand{font-size:23px;gap:13px}.navlinks{background:transparent;border:0;border-radius:0;padding:0;gap:34px}
+.navlinks button{position:relative;padding:34px 2px;color:#999;border-radius:0}.navlinks button.active{background:transparent;color:#fff}.navlinks button.active:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff}
+.btn{background:#fff;color:#080808;border:1px solid #fff;border-radius:999px;box-shadow:none}.btn:hover{box-shadow:0 8px 28px #ffffff18}.btn.secondary{background:transparent;border:1px solid #777;color:#fff}
+.container{max-width:1600px;padding:68px 4.5% 36px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;gap:3%;padding:24px 0 58px;min-height:570px}
+.hero h1{font-size:clamp(48px,5.6vw,86px);line-height:.99;letter-spacing:-3.5px;margin:12px 0 26px}.gradient{background:none;color:#fff;-webkit-text-fill-color:#fff}
+.hero p{font-size:17px;line-height:1.65;max-width:540px;margin:0;color:#aaa}.actions{justify-content:flex-start;margin-top:34px}
+.visual{height:510px;min-height:0;margin:0;background:radial-gradient(ellipse at center,#1b1b1b 0%,#080808 48%,#000 78%);overflow:hidden}
+.moonwrap{width:340px;height:340px}.crescent{background:radial-gradient(circle at 34% 26%,#f5f5f5 0%,#bcbcbc 10%,#555 30%,#151515 65%,#050505 80%);box-shadow:inset 0 0 0 8px #111,inset 0 0 0 10px #888,0 25px 65px #000}
+.crescent:after{inset:8%;transform:none;background:transparent;border:1px solid #999;box-shadow:inset 0 0 0 6px #171717,inset 0 0 0 7px #666}
+.cards{gap:0;border-top:1px solid #292929;padding-top:26px}.card{background:#080808;border-color:#292929;border-radius:14px}.card+.card{border-left:1px solid #454545}
+.card .cardicon{background:#171717;color:#fff;border-color:#333}.card p,.sub{color:#999}.footer{padding:25px 4.5%;background:#030303}
+.field{background:#050505;border-color:#303030}.field:focus{border-color:#fff}.status{color:#fff}.pill{border-color:#4a4a4a;color:#ddd}.notice{border-color:#292929;background:#101010}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:20px}.visual{height:360px}.cards{grid-template-columns:1fr}.card+.card{border-left:0;border-top:1px solid #454545}}
+@media(max-width:760px){.nav{height:72px;padding:0 18px}.container{padding:42px 18px 28px}.hero{min-height:0;padding:12px 0 36px;gap:0}.visual{height:280px;margin-bottom:24px}.moonwrap{width:220px;height:220px}.hero h1{letter-spacing:-2px}.hero p{font-size:15px}.actions{margin-top:26px}.footer{padding:22px 18px}}
 @media(max-width:760px){
 .nav{padding:0 18px;height:70px}.navlinks{display:none}
 .container{padding:50px 18px}
@@ -109,7 +125,7 @@ textarea.field{min-height:120px;resize:vertical}
 
 function BCHLogo({size=28}) {
   return <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Bitcoin Cash logo">
-    <circle cx="50" cy="50" r="49" fill="#00C38A"/>
+    <circle cx="50" cy="50" r="49" fill="#FFFFFF"/>
     <path d="M61 19c12 3 17 10 14 20-1 5-5 8-10 10 9 3 13 10 10 19-4 12-15 16-30 14l-4 12-10-3 4-11-8-3-4 11-10-3 4-12-10-3 4-10 9 3 15-43-9-3 4-10 10 3 4-11 10 3-4 11zm-15 8-6 18 14 4c7 2 11 0 13-5 2-6-1-10-8-12zm-9 27-7 20 16 5c8 2 13 0 15-6 2-7-1-12-9-14z" fill="white"/>
   </svg>;
 }
