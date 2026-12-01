@@ -97,6 +97,49 @@ textarea.field{min-height:120px;resize:vertical}
 /* LabelPay monochrome visual refresh */
 
 /* Use the user's exact uploaded Bitcoin photograph in the hero */
+
+/* Full-width monochrome wallpaper hero — landscape editorial layout */
+.home-container{width:100%;max-width:none;padding:0 0 34px;margin:0}
+.hero.hero-grid{
+  position:relative;isolation:isolate;width:100vw;max-width:none;min-height:min(76vh,790px);
+  margin-left:calc(50% - 50vw);padding:clamp(72px,9vw,132px) 7vw;
+  display:grid;grid-template-columns:minmax(360px,.82fr) minmax(0,1.18fr);
+  align-items:center;gap:3%;text-align:left;overflow:hidden;background:#050505
+}
+.hero.hero-grid:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background-image:url("https://d2ol7oe51mr4n9.cloudfront.net/user_3LJPUcCOjD94v6FKpSxo6oamdJj/d24761ce-dc15-48d4-93f8-144f10683abd.jpg");
+  background-size:cover;background-position:center 52%;background-repeat:no-repeat;
+  filter:grayscale(1) brightness(.78) contrast(1.14);transform:scale(1.015)
+}
+.hero.hero-grid:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.76) 28%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.08) 100%),
+             linear-gradient(0deg,rgba(0,0,0,.38),transparent 30%,transparent 75%,rgba(0,0,0,.24))
+}
+.hero-copy{max-width:650px;position:relative;z-index:1}
+.hero-eyebrow{background:rgba(8,8,8,.68);border-color:rgba(255,255,255,.24);backdrop-filter:blur(12px);font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.hero.hero-grid h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(54px,6.2vw,94px);font-weight:700;line-height:.94;letter-spacing:-.065em;text-wrap:balance;margin:22px 0 26px;text-shadow:0 2px 28px rgba(0,0,0,.55)}
+.hero.hero-grid p{font-family:Inter,sans-serif;font-size:clamp(15px,1.2vw,18px);line-height:1.75;max-width:510px;color:#dedede;text-shadow:0 2px 16px #000}
+.hero.hero-grid .actions{justify-content:flex-start;margin-top:34px}
+.hero.hero-grid .btn{font-family:Inter,sans-serif;font-weight:650;letter-spacing:-.02em}
+.feature-strip{max-width:1320px;margin:0 auto;padding:32px 28px 16px}
+@media(min-width:1500px){.hero.hero-grid{min-height: min(78vh,860px);padding-left:max(7vw,calc((100vw - 1500px)/2));padding-right:max(7vw,calc((100vw - 1500px)/2))}}
+@media(max-width:900px){
+ .hero.hero-grid{grid-template-columns:minmax(0,1fr);min-height:690px;padding:80px 7vw}
+ .hero.hero-grid:before{background-position:56% center}
+ .hero.hero-grid:after{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42)),linear-gradient(0deg,rgba(0,0,0,.3),transparent)}
+ .hero-copy{max-width:620px}
+}
+@media(max-width:760px){
+ .hero.hero-grid{min-height:680px;padding:76px 22px 66px}
+ .hero.hero-grid:before{background-position:54% center}
+ .hero.hero-grid h1{font-size:clamp(48px,12vw,68px);letter-spacing:-.06em}
+ .hero.hero-grid p{font-size:15px}
+ .hero.hero-grid .actions{flex-wrap:wrap;gap:12px}
+ .feature-strip{padding:18px 22px 8px}
+}
+
 .hero-coin-scene{height:auto;aspect-ratio:734 / 416;min-height:0;background:#000;overflow:hidden;box-shadow:none}
 .hero-reference-image{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);border:0}
 @media(max-width:900px){.hero-coin-scene{height:auto;aspect-ratio:734 / 416}}
@@ -353,9 +396,6 @@ function App() {
               <button className="btn" onClick={()=>go("post")}>Post a Task ↗</button>
               <button className="btn secondary" onClick={()=>go("worker")}>Explore Tasks →</button>
             </div>
-          </div>
-          <div className="visual hero-coin-scene" aria-label="Monochrome Bitcoin Cash coin artwork">
-            <img className="hero-reference-image" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LJPUcCOjD94v6FKpSxo6oamdJj/d24761ce-dc15-48d4-93f8-144f10683abd.jpg" alt="Dark metallic Bitcoin coin photograph" />
           </div>
         </section>
         <section className="feature-strip">
