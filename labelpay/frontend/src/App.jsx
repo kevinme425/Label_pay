@@ -99,6 +99,38 @@ textarea.field{min-height:120px;resize:vertical}
 /* Use the user's exact uploaded Bitcoin photograph in the hero */
 
 /* Full-width monochrome wallpaper hero — landscape editorial layout */
+
+/* Final hero layout correction: true viewport width, safe gutters, legible wallpaper */
+.home-container{width:100%;max-width:none;margin:0;padding:0 0 34px;overflow:hidden;box-sizing:border-box}
+.hero.hero-grid{
+  position:relative;left:50%;transform:translateX(-50%);
+  width:100vw;max-width:100vw;min-height:min(74vh,780px);
+  margin:0;padding:clamp(76px,9vh,118px) clamp(28px,8vw,156px);
+  box-sizing:border-box;display:grid;grid-template-columns:minmax(0,720px);
+  align-items:center;justify-content:start;gap:0;text-align:left;overflow:hidden;
+}
+.hero.hero-grid:before{
+  background-size:cover;background-position:center center;
+  filter:grayscale(1) brightness(.92) contrast(1.12);
+  transform:none;
+}
+.hero.hero-grid:after{
+  background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.61) 34%,rgba(0,0,0,.24) 66%,rgba(0,0,0,.08) 100%),
+             linear-gradient(0deg,rgba(0,0,0,.34),transparent 28%,transparent 76%,rgba(0,0,0,.2));
+}
+.hero-copy{width:100%;max-width:680px;min-width:0}
+.hero.hero-grid h1{max-width:720px;font-size:clamp(52px,6vw,92px);line-height:.98;letter-spacing:-.055em}
+.hero.hero-grid p{max-width:520px;color:#e4e4e4}
+@media(max-width:900px){
+ .hero.hero-grid{width:100vw;max-width:100vw;min-height:680px;padding:76px 7vw;grid-template-columns:minmax(0,1fr)}
+ .hero.hero-grid:before{background-position:58% center}
+ .hero.hero-grid:after{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.38)),linear-gradient(0deg,rgba(0,0,0,.34),transparent)}
+}
+@media(max-width:760px){
+ .hero.hero-grid{min-height:650px;padding:64px 24px}
+ .hero.hero-grid h1{font-size:clamp(46px,11vw,66px);letter-spacing:-.055em}
+}
+
 .home-container{width:100%;max-width:none;padding:0 0 34px;margin:0}
 .hero.hero-grid{
   position:relative;isolation:isolate;width:100vw;max-width:none;min-height:min(76vh,790px);
