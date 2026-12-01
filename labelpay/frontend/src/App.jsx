@@ -701,6 +701,21 @@ function App() {
     <footer className="footer" id="labelpay-footer">
       <Brand/>
     </footer>
+    <section aria-label="LabelPay video" style={{position:"relative",zIndex:1,padding:"34px 6% 64px",background:"#050505"}}>
+      <div style={{maxWidth:1400,margin:"0 auto",overflow:"hidden",borderRadius:16,border:"1px solid rgba(255,255,255,.10)",background:"#000",boxShadow:"0 24px 80px rgba(0,0,0,.45)"}}>
+        <video
+          src="/labelpay-showreel-muted.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          controls
+          aria-label="LabelPay cinematic background video, muted"
+          style={{display:"block",width:"100%",height:"auto",aspectRatio:"16 / 9",objectFit:"cover"}}
+        />
+      </div>
+    </section>
   </div>;
 }
 
