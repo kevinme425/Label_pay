@@ -137,7 +137,7 @@ textarea.field{min-height:120px;resize:vertical}
 function BCHLogo({size=28}) {
   return <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label="Bitcoin Cash logo">
     <circle cx="50" cy="50" r="49" fill="#FFFFFF"/>
-    <path d="M61 19c12 3 17 10 14 20-1 5-5 8-10 10 9 3 13 10 10 19-4 12-15 16-30 14l-4 12-10-3 4-11-8-3-4 11-10-3 4-12-10-3 4-10 9 3 15-43-9-3 4-10 10 3 4-11 10 3-4 11zm-15 8-6 18 14 4c7 2 11 0 13-5 2-6-1-10-8-12zm-9 27-7 20 16 5c8 2 13 0 15-6 2-7-1-12-9-14z" fill="white"/>
+    <path d="M61 19c12 3 17 10 14 20-1 5-5 8-10 10 9 3 13 10 10 19-4 12-15 16-30 14l-4 12-10-3 4-11-8-3-4 11-10-3 4-12-10-3 4-10 9 3 15-43-9-3 4-10 10 3 4-11 10 3-4 11zm-15 8-6 18 14 4c7 2 11 0 13-5 2-6-1-10-8-12zm-9 27-7 20 16 5c8 2 13 0 15-6 2-7-1-12-9-14z" fill="#050505"/>
   </svg>;
 }
 
@@ -165,7 +165,7 @@ function MoonCoin({ size = "lg" }) {
   return (
     <div className={`moonwrap ${size === "sm" ? "sm" : ""}`}>
       <div className="crescent" />
-      <BitcoinMark size={bmSize} />
+      <BCHLogo size={bmSize} />
     </div>
   );
 }
