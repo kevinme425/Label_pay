@@ -668,3 +668,65 @@ function App() {
 }
 
 export default App;
+
+
+/* Precision pass: align all hero copy to the left like the supplied reference */
+.home-container>.hero.hero-grid{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:left!important;
+  padding-left:4.5%!important;
+  padding-right:4.5%!important;
+}
+.home-container>.hero.hero-grid .hero-copy{
+  width:min(44%,720px)!important;
+  max-width:720px!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
+  align-self:center!important;
+}
+.home-container>.hero.hero-grid .hero-eyebrow{
+  margin-left:0!important;
+  margin-right:0!important;
+  align-self:flex-start!important;
+  justify-content:flex-start!important;
+}
+.home-container>.hero.hero-grid h1{
+  text-align:left!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  max-width:760px!important;
+}
+.home-container>.hero.hero-grid p{
+  text-align:left!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  max-width:590px!important;
+}
+.home-container>.hero.hero-grid .actions{
+  justify-content:flex-start!important;
+  align-items:center!important;
+  margin-left:0!important;
+}
+.home-container>.hero.hero-grid:before{
+  background-size:cover!important;
+  background-position:58% center!important;
+  filter:grayscale(1) brightness(1.18) contrast(1.24)!important;
+  image-rendering:auto;
+  transform:scale(1.01)!important;
+}
+.home-container>.hero.hero-grid:after{
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.57) 31%,rgba(0,0,0,.18) 57%,rgba(0,0,0,.02) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.22),transparent 25%,transparent 78%,rgba(0,0,0,.14))!important;
+}
+@media(max-width:1050px){
+  .home-container>.hero.hero-grid .hero-copy{width:min(58%,680px)!important}
+}
+@media(max-width:760px){
+  .home-container>.hero.hero-grid{padding-left:24px!important;padding-right:24px!important}
+  .home-container>.hero.hero-grid .hero-copy{width:100%!important;max-width:600px!important}
+}
+
