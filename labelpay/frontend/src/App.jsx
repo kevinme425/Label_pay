@@ -710,7 +710,6 @@ function App() {
           loop
           playsInline
           preload="metadata"
-          controls
           aria-label="LabelPay cinematic background video, muted"
           style={{display:"block",width:"100%",height:"auto",aspectRatio:"16 / 9",objectFit:"cover"}}
         />
