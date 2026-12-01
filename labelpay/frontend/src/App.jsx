@@ -95,6 +95,17 @@ textarea.field{min-height:120px;resize:vertical}
 .upload:hover{border-color:${C.silver}}
 .notice{padding:14px;border:1px solid ${C.border};background:rgba(255,255,255,.03);border-radius:10px;color:${C.muted};font-size:12px;line-height:1.7;margin:18px 0}
 /* LabelPay monochrome visual refresh */
+.home-container{padding-top:62px}
+.hero.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;gap:3%;padding:24px 0 58px;min-height:570px}
+.hero-copy{position:relative;z-index:2}.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;letter-spacing:0;font-size:13px;text-transform:none;color:#fff;background:#171717;border:1px solid #292929;border-radius:999px;padding:10px 15px;margin-bottom:12px}
+.hero.hero-grid h1{font-size:clamp(48px,5.5vw,84px);line-height:.99;letter-spacing:-3.5px;margin:12px 0 24px}
+.hero.hero-grid p{font-size:17px;line-height:1.65;max-width:540px;margin:0;color:#aaa}.hero.hero-grid .actions{justify-content:flex-start;margin-top:32px}
+.hero-coin-scene{height:500px;min-height:0;margin:0;background:radial-gradient(ellipse at 50% 45%,#1b1b1b 0%,#080808 48%,#000 78%);overflow:hidden}
+.hero-coin-scene .moonwrap{width:min(30vw,350px);height:min(30vw,350px)}.hero-coin-scene .crescent{background:radial-gradient(circle at 34% 26%,#f5f5f5 0%,#bcbcbc 10%,#555 30%,#151515 65%,#050505 80%);box-shadow:inset 0 0 0 8px #111,inset 0 0 0 10px #888,0 25px 65px #000}
+.hero-coin-scene .crescent:after{inset:8%;transform:none;background:transparent;border:1px solid #999;box-shadow:inset 0 0 0 6px #171717,inset 0 0 0 7px #666}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #292929;padding:28px 1.5% 8px}.feature{display:flex;align-items:center;gap:18px;padding:0 24px;min-height:76px}.feature+.feature{border-left:1px solid #454545}.feature-icon{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#292929,#080808);border:1px solid #292929;color:#fff;font-size:24px}.feature h3{font:600 16px 'Space Grotesk',sans-serif;margin:0 0 7px;color:#fff}.feature p{font-size:13px;color:#999;margin:0;line-height:1.5}
+@media(max-width:900px){.hero.hero-grid{grid-template-columns:1fr;gap:18px}.hero-coin-scene{height:360px;order:-1}.hero-coin-scene .moonwrap{width:250px;height:250px}}
+@media(max-width:760px){.home-container{padding:40px 18px 28px}.hero.hero-grid{min-height:0;padding:12px 0 32px;gap:0}.hero-coin-scene{height:270px;margin-bottom:22px}.hero-coin-scene .moonwrap{width:210px;height:210px}.hero.hero-grid h1{font-size:clamp(45px,10vw,66px);letter-spacing:-2px}.hero.hero-grid p{font-size:15px}.hero.hero-grid .actions{margin-top:24px}.feature-strip{grid-template-columns:1fr;padding:12px 0}.feature{padding:17px 3px;min-height:0}.feature+.feature{border-left:0;border-top:1px solid #333}}
 .nav{height:94px;padding:0 4.5%;background:rgba(0,0,0,.9);border-bottom:1px solid #252525}
 .brand{font-size:23px;gap:13px}.navlinks{background:transparent;border:0;border-radius:0;padding:0;gap:34px}
 .navlinks button{position:relative;padding:34px 2px;color:#999;border-radius:0}.navlinks button.active{background:transparent;color:#fff}.navlinks button.active:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff}
@@ -325,48 +336,34 @@ function App() {
     </header>
 
     {page==="home" && <>
-      <main className="container">
-        <section className="hero">
-          <div className="eyebrow"><span className="dot"/> POWERED BY BITCOIN CASH <BCHLogo size={18}/></div>
-          <h1>Work done.<br/><span className="gradient">Money moves.</span></h1>
-          <p>Post tasks, get verified by AI, and receive payments instantly on <b style={{color:C.white}}>Bitcoin Cash</b>.</p>
-          <div className="actions">
-            <button className="btn" onClick={()=>go("post")}>Start Earning ↗</button>
-            <button className="btn secondary" onClick={()=>go("worker")}><span style={{fontSize:15}}>▦</span> Explore Platform</button>
+      <main className="container home-container">
+        <section className="hero hero-grid">
+          <div className="hero-copy">
+            <div className="eyebrow hero-eyebrow"><BCHLogo size={20}/> BUILT ON BITCOIN CASH</div>
+            <h1>Get paid the<br/>moment your<br/>work is verified.</h1>
+            <p>LabelPay connects task creators and workers through verified work and conditional payments on <b style={{color:C.white}}>Bitcoin Cash.</b></p>
+            <div className="actions">
+              <button className="btn" onClick={()=>go("post")}>Post a Task ↗</button>
+              <button className="btn secondary" onClick={()=>go("worker")}>Explore Tasks →</button>
+            </div>
           </div>
-          <div className="visual"><MoonCoin size="lg" /></div>
+          <div className="visual hero-coin-scene" aria-label="Monochrome Bitcoin Cash coin artwork">
+            <MoonCoin size="lg"/>
+          </div>
         </section>
-
-        <section style={{paddingTop:40}}>
-          <div className="eyebrow">THE PROCESS</div>
-          <h2 className="sectiontitle">Three moves. No middleman.</h2>
-          <p className="sub" style={{margin:0}}>Get started in just 3 simple steps. The reward is locked before the work begins.</p>
-          <div className="cards">
-            {[
-              ["01","clip","Post a Task","Create a task and lock your reward in BCH."],
-              ["02","check","Get Verified","Our AI checks the batch against the gold set."],
-              ["03","wallet","Receive Payment","The covenant releases funds instantly on-chain."]
-            ].map(([n,icon,t,d])=><div className="card" key={n}>
-              <div className="stepnumtag">{n}</div>
-              <div className="cardicon">{icon==="clip"?"▤":icon==="check"?"✓":"◧"}</div>
-              <h3>{t}</h3><p>{d}</p>
-              <span className="steplink">Step {n} →</span>
-            </div>)}
-          </div>
-          <a href="#" className="explorelink" onClick={e=>{e.preventDefault();go("worker")}}>Explore the Platform →</a>
-        </section>
-
-        <section className="ctapanel">
-          <div>
-            <div className="eyebrow">ESCROW WITHOUT THE MIDDLEMAN</div>
-            <h2>Your work deserves <span className="gradient">instant settlement.</span></h2>
-            <p className="sub" style={{margin:"0 0 26px"}}>
-              BCH locks in a CashScript covenant the moment a task goes live. The oracle
-              signature releases it when your score clears the threshold.
-            </p>
-            <button className="btn" onClick={()=>go("post")}>Start Earning ↗</button>
-          </div>
-          <div className="visual inline"><MoonCoin size="sm" /></div>
+        <section className="feature-strip">
+          <article className="feature">
+            <span className="feature-icon">↗</span>
+            <div><h3>No Platform Custody</h3><p>You stay in control.</p></div>
+          </article>
+          <article className="feature">
+            <span className="feature-icon">◇</span>
+            <div><h3>Verified Work</h3><p>Submissions are checked before release.</p></div>
+          </article>
+          <article className="feature">
+            <span className="feature-icon">₿</span>
+            <div><h3>Bitcoin Cash Payments</h3><p>Conditional settlement on-chain.</p></div>
+          </article>
         </section>
       </main>
     </>}
