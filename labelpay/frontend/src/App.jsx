@@ -277,6 +277,50 @@ body{background:#030303;color:#f7f7f7}.lp{background:#030303}
 @media(max-width:1050px){.nav{padding:0 3%;grid-template-columns:auto 1fr auto}.navlinks{justify-content:center;gap:18px}.navlinks button{font-size:14px}.home-container .hero-copy{width:min(58%,650px)}.home-container .hero-grid h1{font-size:clamp(50px,6vw,72px)}.feature-strip{padding-left:4%;padding-right:4%}.feature{padding:0 20px;gap:16px}.feature-icon{flex-basis:58px;width:58px;height:58px}.feature h3{font-size:17px}}
 @media(max-width:760px){.home-container>.hero.hero-grid{flex-direction:column;align-items:flex-start}.home-container .hero-copy{flex:0 0 auto;width:100%;max-width:600px}.nav{height:76px;display:flex;padding:0 18px}.brand{font-size:22px}.brandmark{width:36px;height:36px}.navlinks{display:none}.nav .nav-wallet{font-size:12px;padding:10px 13px}.home-container>.hero.hero-grid{min-height:690px;padding:64px 24px 58px;align-items:flex-end}.home-container>.hero.hero-grid:before{background-size:auto 100%;background-position:57% center}.home-container>.hero.hero-grid:after{background:linear-gradient(0deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.75) 48%,rgba(0,0,0,.12) 100%)}.home-container .hero-copy{width:100%;max-width:600px}.home-container .hero-grid h1{font-size:clamp(46px,11.4vw,66px);line-height:1.01;margin:20px 0}.home-container .hero-grid p{font-size:16px;max-width:440px}.home-container .hero-grid .actions{gap:12px;margin-top:28px}.home-container .hero-grid .actions .btn{min-width:0;padding:14px 20px;font-size:14px}.feature-strip{grid-template-columns:1fr;padding:14px 24px}.feature,.feature:first-child,.feature:last-child{padding:18px 0;min-height:0}.feature+.feature{border-left:0;border-top:1px solid rgba(255,255,255,.2)}.feature-icon{flex-basis:54px;width:54px;height:54px;font-size:25px}.feature h3{font-size:16px}.feature p{font-size:14px}}
 
+/* Marcelo Design X-inspired typography and LabelPay wordmark refinement.
+   UI-only: no layout, wallet, payment, or application logic changes. */
+.brand{
+  font-family:'Manrope','Inter',sans-serif!important;
+  font-size:24px!important;
+  font-weight:750!important;
+  letter-spacing:-1.15px!important;
+  line-height:1!important;
+  gap:12px!important;
+}
+.brand > span:last-child{
+  font-family:'Manrope','Inter',sans-serif!important;
+  font-weight:750!important;
+  letter-spacing:-1.15px!important;
+  color:#F7F7F7!important;
+}
+.brandmark svg{width:42px;height:42px}
+.navlinks button,.btn,.eyebrow,label,.feature h3,.card h3,.pagehead h1,.sectiontitle,.ctapanel h2{
+  font-family:'Manrope','Inter',sans-serif!important;
+}
+h1,.hero.hero-grid h1,.pagehead h1,.sectiontitle,.ctapanel h2{
+  font-family:'Manrope','Inter',sans-serif!important;
+  font-weight:800!important;
+  letter-spacing:-.065em!important;
+}
+.hero.hero-grid h1{
+  line-height:.96!important;
+  text-wrap:balance;
+}
+.hero.hero-grid p,.sub,.feature p,.card p{
+  font-family:'Inter',sans-serif!important;
+  letter-spacing:-.015em;
+}
+.navlinks button{
+  font-weight:600!important;
+  letter-spacing:-.025em!important;
+}
+.btn{
+  font-weight:700!important;
+  letter-spacing:-.035em!important;
+}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
 `;
 
 function BCHLogo({size=28}) {
