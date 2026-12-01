@@ -95,6 +95,13 @@ textarea.field{min-height:120px;resize:vertical}
 .upload:hover{border-color:${C.silver}}
 .notice{padding:14px;border:1px solid ${C.border};background:rgba(255,255,255,.03);border-radius:10px;color:${C.muted};font-size:12px;line-height:1.7;margin:18px 0}
 /* LabelPay monochrome visual refresh */
+
+/* Use the user's exact uploaded Bitcoin photograph in the hero */
+.hero-coin-scene{height:auto;aspect-ratio:734 / 416;min-height:0;background:#000;overflow:hidden;box-shadow:none}
+.hero-reference-image{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);border:0}
+@media(max-width:900px){.hero-coin-scene{height:auto;aspect-ratio:734 / 416}}
+@media(max-width:760px){.hero-coin-scene{height:auto;aspect-ratio:734 / 416;margin-bottom:22px}}
+
 .home-container{padding-top:62px}
 .hero.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;gap:3%;padding:24px 0 58px;min-height:570px}
 .hero-copy{position:relative;z-index:2}.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;letter-spacing:0;font-size:13px;text-transform:none;color:#fff;background:#171717;border:1px solid #292929;border-radius:999px;padding:10px 15px;margin-bottom:12px}
@@ -348,7 +355,7 @@ function App() {
             </div>
           </div>
           <div className="visual hero-coin-scene" aria-label="Monochrome Bitcoin Cash coin artwork">
-            <MoonCoin size="lg"/>
+            <img className="hero-reference-image" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LJPUcCOjD94v6FKpSxo6oamdJj/d24761ce-dc15-48d4-93f8-144f10683abd.jpg" alt="Dark metallic Bitcoin coin photograph" />
           </div>
         </section>
         <section className="feature-strip">
